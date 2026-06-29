@@ -1,0 +1,258 @@
+{
+  "week": "2026-W27",
+  "generated": "2026-06-29",
+  "items": {
+    "en": [
+      {
+        "title": "FDA Approves First AI System for Autonomous Cancer Screening in Primary Care",
+        "summary": "The FDA granted approval to Paige AI's autonomous screening tool for detecting early-stage colorectal cancer from routine blood tests, marking the first AI system authorized to operate without direct physician oversight in primary care settings."
+      },
+      {
+        "title": "EU Court Rules AI-Assisted Medical Diagnoses Require Human Physician Liability",
+        "summary": "The European Court of Justice ruled that physicians remain legally liable for diagnoses made with AI assistance, establishing that AI tools are aids rather than independent medical decision-makers under EU health law."
+      },
+      {
+        "title": "DeepMind's AlphaFold 3 Identifies 12 New Drug Targets for Antibiotic-Resistant Bacteria",
+        "summary": "Google DeepMind announced AlphaFold 3 has identified twelve novel protein targets for developing antibiotics against drug-resistant superbugs, with three candidates entering Phase I clinical trials by Q4 2026."
+      },
+      {
+        "title": "US Supreme Court Hears Arguments on AI Bias in Recidivism Prediction Algorithms",
+        "summary": "The Supreme Court heard oral arguments in Davis v. State on whether AI-powered recidivism prediction tools violate the Equal Protection Clause, a case that could reshape how predictive algorithms are used throughout the American justice system."
+      },
+      {
+        "title": "WHO Publishes Global Standards for AI in Medical Imaging and Diagnostics",
+        "summary": "The World Health Organization released comprehensive guidelines for deploying AI in medical imaging across 194 member states, covering validation requirements, bias testing protocols, and minimum accuracy thresholds for clinical deployment."
+      },
+      {
+        "title": "AI Contract Review Platform Reduces Legal Due Diligence Time by 90% in Major M&A Deal",
+        "summary": "Luminance's AI platform completed due diligence review of 85,000 contracts in a $14 billion pharmaceutical merger in just 72 hours, a process that previously required teams of 50+ lawyers working for months."
+      },
+      {
+        "title": "Japan Launches National AI-Powered Early Detection Program for Pancreatic Cancer",
+        "summary": "Japan's Ministry of Health launched a nationwide screening program using AI analysis of CT scans to detect pancreatic cancer up to two years before clinical symptoms, initially targeting 10 million adults over age 50."
+      },
+      {
+        "title": "China Enacts First Comprehensive Law Regulating AI in Judicial Decision-Making",
+        "summary": "China's National People's Congress passed the Judicial AI Regulation Act, requiring transparency reports for all AI systems used in courts, mandatory bias audits, and establishing citizens' right to challenge AI-influenced judicial decisions."
+      },
+      {
+        "title": "AI Surgical Robot Performs First Fully Autonomous Laparoscopic Procedure",
+        "summary": "Johns Hopkins researchers reported that the STAR robotic system successfully performed a fully autonomous laparoscopic intestinal anastomosis on live tissue, achieving precision metrics comparable to expert surgeons in a controlled clinical trial."
+      },
+      {
+        "title": "International Bar Association Releases AI Ethics Framework for Law Practice",
+        "summary": "The IBA published binding ethical guidelines for AI use in legal practice across 190 jurisdictions, covering client data protection, disclosure obligations when AI generates legal documents, and standards for AI-assisted litigation strategy."
+      }
+    ],
+    "es": [
+      {
+        "title": "La FDA Aprueba el Primer Sistema de IA para Deteccion Autonoma de Cancer en Atencion Primaria",
+        "summary": "La FDA otorgo aprobacion a la herramienta de deteccion autonoma de Paige AI para detectar cancer colorrectal en etapa temprana a partir de analisis de sangre rutinarios, el primer sistema de IA autorizado para operar sin supervision medica directa."
+      },
+      {
+        "title": "El Tribunal de la UE Dictamina que los Diagnosticos Medicos Asistidos por IA Requieren Responsabilidad del Medico",
+        "summary": "El Tribunal de Justicia Europeo dictamino que los medicos siguen siendo legalmente responsables de los diagnosticos realizados con asistencia de IA, estableciendo que las herramientas de IA son ayudas y no decisores medicos independientes."
+      },
+      {
+        "title": "AlphaFold 3 de DeepMind Identifica 12 Nuevos Objetivos Farmacologicos contra Bacterias Resistentes",
+        "summary": "Google DeepMind anuncio que AlphaFold 3 ha identificado doce nuevos objetivos proteicos para desarrollar antibioticos contra superbacterias resistentes, con tres candidatos entrando en ensayos clinicos de Fase I para el Q4 de 2026."
+      },
+      {
+        "title": "La Corte Suprema de EE.UU. Escucha Argumentos sobre Sesgo de IA en Algoritmos de Prediccion de Reincidencia",
+        "summary": "La Corte Suprema escucho argumentos orales en Davis v. State sobre si las herramientas de prediccion de reincidencia con IA violan la Clausula de Proteccion Igualitaria, un caso que podria reformar el uso de algoritmos predictivos en la justicia."
+      },
+      {
+        "title": "La OMS Publica Estandares Globales para IA en Imagenes Medicas y Diagnosticos",
+        "summary": "La Organizacion Mundial de la Salud publico directrices integrales para desplegar IA en imagenes medicas en 194 estados miembros, cubriendo requisitos de validacion, protocolos de prueba de sesgo y umbrales de precision."
+      },
+      {
+        "title": "Plataforma de Revision de Contratos con IA Reduce el Tiempo de Due Diligence en un 90%",
+        "summary": "La plataforma de IA de Luminance completo la revision de 85,000 contratos en una fusion farmaceutica de $14 mil millones en solo 72 horas, un proceso que antes requeria equipos de mas de 50 abogados durante meses."
+      },
+      {
+        "title": "Japon Lanza Programa Nacional de Deteccion Temprana de Cancer de Pancreas con IA",
+        "summary": "El Ministerio de Salud de Japon lanzo un programa nacional de deteccion usando analisis de IA en tomografias para detectar cancer de pancreas hasta dos anos antes de los sintomas clinicos, dirigido inicialmente a 10 millones de adultos mayores de 50."
+      },
+      {
+        "title": "China Promulga la Primera Ley Integral para Regular la IA en Decisiones Judiciales",
+        "summary": "El Congreso Nacional del Pueblo de China aprobo la Ley de Regulacion de IA Judicial, exigiendo informes de transparencia para todos los sistemas de IA en tribunales, auditorias de sesgo y el derecho de los ciudadanos a impugnar decisiones judiciales influidas por IA."
+      },
+      {
+        "title": "Robot Quirurgico con IA Realiza el Primer Procedimiento Laparoscopico Totalmente Autonomo",
+        "summary": "Investigadores de Johns Hopkins reportaron que el sistema robotico STAR realizo exitosamente una anastomosis intestinal laparoscopica totalmente autonoma en tejido vivo, logrando metricas de precision comparables a cirujanos expertos."
+      },
+      {
+        "title": "La Asociacion Internacional de Abogados Publica Marco Etico de IA para la Practica Legal",
+        "summary": "La IBA publico directrices eticas vinculantes para el uso de IA en la practica legal en 190 jurisdicciones, cubriendo proteccion de datos de clientes, obligaciones de divulgacion y estandares para estrategia de litigio asistida por IA."
+      }
+    ],
+    "zh": [
+      {
+        "title": "FDA批准首个用于初级保健自主癌症筛查的AI系统",
+        "summary": "FDA批准了Paige AI的自主筛查工具，该工具可从常规血液检查中检测早期结直肠癌，这是首个获准在初级保健环境中无需医生直接监督即可运行的AI系统。"
+      },
+      {
+        "title": "欧盟法院裁定AI辅助医学诊断需要人类医生承担责任",
+        "summary": "欧洲法院裁定医生仍需对AI辅助诊断承担法律责任，确立了AI工具在欧盟卫生法下是辅助工具而非独立医疗决策者的地位。"
+      },
+      {
+        "title": "DeepMind的AlphaFold 3发现12个针对耐药细菌的新药物靶点",
+        "summary": "Google DeepMind宣布AlphaFold 3已识别出12个用于开发对抗耐药超级细菌抗生素的新型蛋白质靶点，其中三个候选药物将于2026年第四季度进入一期临床试验。"
+      },
+      {
+        "title": "美国最高法院审理AI再犯预测算法偏见案",
+        "summary": "最高法院在Davis诉State案中听取了口头辩论，讨论AI驱动的再犯预测工具是否违反平等保护条款，这一案件可能重塑预测算法在美国司法系统中的使用方式。"
+      },
+      {
+        "title": "WHO发布全球AI医学影像和诊断标准",
+        "summary": "世界卫生组织发布了在194个成员国部署AI医学影像的综合指南，涵盖验证要求、偏见测试协议和临床部署的最低准确度阈值。"
+      },
+      {
+        "title": "AI合同审查平台将大型并购交易法律尽职调查时间缩短90%",
+        "summary": "Luminance的AI平台在72小时内完成了一项140亿美元制药合并中85,000份合同的尽职调查审查，这一过程以前需要50多名律师团队工作数月。"
+      },
+      {
+        "title": "日本启动全国AI胰腺癌早期检测计划",
+        "summary": "日本厚生劳动省启动了一项全国性筛查计划，利用AI分析CT扫描在临床症状出现前两年检测胰腺癌，初始目标为1000万名50岁以上成年人。"
+      },
+      {
+        "title": "中国颁布首部规范AI在司法决策中应用的综合性法律",
+        "summary": "中国全国人民代表大会通过了《司法AI监管法》，要求对法院使用的所有AI系统提交透明度报告、进行强制性偏见审计，并确立公民质疑AI影响的司法决定的权利。"
+      },
+      {
+        "title": "AI手术机器人完成首例完全自主腹腔镜手术",
+        "summary": "约翰霍普金斯大学研究人员报告STAR机器人系统成功在活体组织上完成了完全自主的腹腔镜肠道吻合术，在对照临床试验中达到了与专家外科医生相当的精确度指标。"
+      },
+      {
+        "title": "国际律师协会发布法律实践AI伦理框架",
+        "summary": "IBA发布了在190个司法管辖区法律实践中使用AI的约束性伦理指南，涵盖客户数据保护、AI生成法律文件时的披露义务以及AI辅助诉讼策略的标准。"
+      }
+    ],
+    "ru": [
+      {
+        "title": "FDA одобрила первую ИИ-систему для автономного скрининга рака в первичной медицине",
+        "summary": "FDA одобрила инструмент автономного скрининга Paige AI для обнаружения колоректального рака на ранней стадии по обычным анализам крови — первая ИИ-система, уполномоченная работать без прямого врачебного контроля в первичной медицине."
+      },
+      {
+        "title": "Суд ЕС постановил: за ИИ-диагнозы отвечает врач",
+        "summary": "Европейский суд постановил, что врачи несут юридическую ответственность за диагнозы, поставленные с помощью ИИ, установив, что ИИ-инструменты являются вспомогательными средствами, а не независимыми медицинскими решателями."
+      },
+      {
+        "title": "AlphaFold 3 от DeepMind определил 12 новых мишеней для антибиотиков против устойчивых бактерий",
+        "summary": "Google DeepMind объявил, что AlphaFold 3 определил двенадцать новых белковых мишеней для разработки антибиотиков против устойчивых супербактерий, три кандидата начнут клинические испытания фазы I к Q4 2026."
+      },
+      {
+        "title": "Верховный суд США рассматривает дело о предвзятости ИИ в алгоритмах прогнозирования рецидивизма",
+        "summary": "Верховный суд заслушал устные аргументы по делу Davis v. State о том, нарушают ли ИИ-инструменты прогнозирования рецидивизма пункт о равной защите, что может изменить использование предиктивных алгоритмов в системе правосудия."
+      },
+      {
+        "title": "ВОЗ опубликовала глобальные стандарты для ИИ в медицинской визуализации и диагностике",
+        "summary": "Всемирная организация здравоохранения выпустила комплексные руководства по развёртыванию ИИ в медицинской визуализации в 194 государствах-членах, включая требования к валидации, протоколы тестирования предвзятости и пороги точности."
+      },
+      {
+        "title": "ИИ-платформа проверки контрактов сократила время юридической экспертизы на 90%",
+        "summary": "ИИ-платформа Luminance завершила проверку 85 000 контрактов в фармацевтическом слиянии на $14 млрд за 72 часа — процесс, ранее требовавший команды из 50+ юристов в течение месяцев."
+      },
+      {
+        "title": "Япония запускает национальную программу ИИ-скрининга рака поджелудочной железы",
+        "summary": "Министерство здравоохранения Японии запустило национальную программу скрининга с использованием ИИ-анализа КТ-снимков для обнаружения рака поджелудочной железы за два года до клинических симптомов, первоначально для 10 миллионов взрослых старше 50."
+      },
+      {
+        "title": "Китай принял первый комплексный закон о регулировании ИИ в судебных решениях",
+        "summary": "ВСНП Китая принял Закон о регулировании судебного ИИ, требующий отчётов о прозрачности всех ИИ-систем в судах, обязательных аудитов предвзятости и устанавливающий право граждан оспаривать судебные решения с участием ИИ."
+      },
+      {
+        "title": "ИИ-хирургический робот провёл первую полностью автономную лапароскопическую операцию",
+        "summary": "Исследователи Университета Джонса Хопкинса сообщили, что робот STAR успешно провёл полностью автономный лапароскопический кишечный анастомоз на живой ткани с точностью, сопоставимой с экспертными хирургами."
+      },
+      {
+        "title": "Международная ассоциация юристов выпустила этические стандарты ИИ для юридической практики",
+        "summary": "IBA опубликовала обязательные этические руководства по использованию ИИ в юридической практике в 190 юрисдикциях, включая защиту данных клиентов, обязательства по раскрытию при генерации ИИ документов и стандарты ИИ-стратегии."
+      }
+    ],
+    "pt": [
+      {
+        "title": "FDA Aprova Primeiro Sistema de IA para Triagem Autonoma de Cancer na Atencao Primaria",
+        "summary": "A FDA concedeu aprovacao a ferramenta de triagem autonoma da Paige AI para detectar cancer colorretal em estagio inicial a partir de exames de sangue de rotina, o primeiro sistema de IA autorizado a operar sem supervisao medica direta."
+      },
+      {
+        "title": "Tribunal da UE Decide que Diagnosticos Medicos Assistidos por IA Exigem Responsabilidade do Medico",
+        "summary": "O Tribunal de Justica Europeu decidiu que os medicos permanecem legalmente responsaveis por diagnosticos feitos com assistencia de IA, estabelecendo que ferramentas de IA sao auxiliares e nao decisores medicos independentes."
+      },
+      {
+        "title": "AlphaFold 3 do DeepMind Identifica 12 Novos Alvos de Farmacos contra Bacterias Resistentes",
+        "summary": "O Google DeepMind anunciou que o AlphaFold 3 identificou doze novos alvos proteicos para desenvolver antibioticos contra superbacterias resistentes, com tres candidatos entrando em ensaios clinicos de Fase I ate o Q4 de 2026."
+      },
+      {
+        "title": "Suprema Corte dos EUA Ouve Argumentos sobre Vies de IA em Algoritmos de Predicao de Reincidencia",
+        "summary": "A Suprema Corte ouviu argumentos orais em Davis v. State sobre se ferramentas de predicao de reincidencia com IA violam a Clausula de Protecao Igualitaria, caso que pode reformular o uso de algoritmos preditivos na justica."
+      },
+      {
+        "title": "OMS Publica Padroes Globais para IA em Imagens Medicas e Diagnosticos",
+        "summary": "A Organizacao Mundial da Saude publicou diretrizes abrangentes para implantar IA em imagens medicas em 194 estados-membros, cobrindo requisitos de validacao, protocolos de teste de vies e limiares de precisao."
+      },
+      {
+        "title": "Plataforma de Revisao de Contratos com IA Reduz Tempo de Due Diligence em 90%",
+        "summary": "A plataforma de IA da Luminance completou a revisao de 85.000 contratos em uma fusao farmaceutica de US$ 14 bilhoes em apenas 72 horas, processo que antes exigia equipes de mais de 50 advogados durante meses."
+      },
+      {
+        "title": "Japao Lanca Programa Nacional de Deteccao Precoce de Cancer de Pancreas com IA",
+        "summary": "O Ministerio da Saude do Japao lancou um programa nacional de triagem usando analise de IA em tomografias para detectar cancer de pancreas ate dois anos antes dos sintomas clinicos, visando inicialmente 10 milhoes de adultos acima de 50."
+      },
+      {
+        "title": "China Promulga Primeira Lei Abrangente Regulando IA em Decisoes Judiciais",
+        "summary": "O Congresso Nacional do Povo da China aprovou a Lei de Regulacao de IA Judicial, exigindo relatorios de transparencia para todos os sistemas de IA nos tribunais, auditorias de vies e o direito dos cidadaos de contestar decisoes judiciais influenciadas por IA."
+      },
+      {
+        "title": "Robo Cirurgico com IA Realiza Primeiro Procedimento Laparoscopico Totalmente Autonomo",
+        "summary": "Pesquisadores da Johns Hopkins relataram que o sistema robotico STAR realizou com sucesso uma anastomose intestinal laparoscopica totalmente autonoma em tecido vivo, alcancando metricas de precisao comparaveis a cirurgioes especialistas."
+      },
+      {
+        "title": "Associacao Internacional de Advogados Publica Marco Etico de IA para Pratica Juridica",
+        "summary": "A IBA publicou diretrizes eticas vinculantes para uso de IA na pratica juridica em 190 jurisdicoes, cobrindo protecao de dados de clientes, obrigacoes de divulgacao e padroes para estrategia de litigio assistida por IA."
+      }
+    ],
+    "ar": [
+      {
+        "title": "FDA توافق على أول نظام ذكاء اصطناعي للفحص المستقل للسرطان في الرعاية الأولية",
+        "summary": "منحت FDA الموافقة لأداة الفحص المستقل من Paige AI لاكتشاف سرطان القولون والمستقيم في مراحله المبكرة من فحوصات الدم الروتينية، وهو أول نظام ذكاء اصطناعي مرخص للعمل دون إشراف طبي مباشر."
+      },
+      {
+        "title": "محكمة الاتحاد الأوروبي تقرر أن التشخيصات الطبية بمساعدة الذكاء الاصطناعي تتطلب مسؤولية الطبيب",
+        "summary": "قررت محكمة العدل الأوروبية أن الأطباء يظلون مسؤولين قانونياً عن التشخيصات المقدمة بمساعدة الذكاء الاصطناعي، مؤكدة أن أدوات الذكاء الاصطناعي هي وسائل مساعدة وليست صانعي قرارات طبية مستقلة."
+      },
+      {
+        "title": "AlphaFold 3 من DeepMind يحدد 12 هدفاً دوائياً جديداً ضد البكتيريا المقاومة",
+        "summary": "أعلنت Google DeepMind أن AlphaFold 3 حدد اثني عشر هدفاً بروتينياً جديداً لتطوير مضادات حيوية ضد البكتيريا الخارقة المقاومة للأدوية، مع دخول ثلاثة مرشحين في تجارب سريرية من المرحلة الأولى بحلول الربع الرابع من 2026."
+      },
+      {
+        "title": "المحكمة العليا الأمريكية تستمع لحجج حول تحيز الذكاء الاصطناعي في خوارزميات التنبؤ بالعودة للجريمة",
+        "summary": "استمعت المحكمة العليا للحجج الشفهية في قضية Davis ضد الولاية حول ما إذا كانت أدوات التنبؤ بالعودة للجريمة المدعومة بالذكاء الاصطناعي تنتهك بند الحماية المتساوية، وهي قضية قد تعيد تشكيل استخدام الخوارزميات التنبؤية في العدالة."
+      },
+      {
+        "title": "منظمة الصحة العالمية تنشر معايير عالمية للذكاء الاصطناعي في التصوير الطبي والتشخيص",
+        "summary": "أصدرت منظمة الصحة العالمية إرشادات شاملة لنشر الذكاء الاصطناعي في التصوير الطبي عبر 194 دولة عضو، تغطي متطلبات التحقق وبروتوكولات اختبار التحيز وعتبات الدقة الدنيا للنشر السريري."
+      },
+      {
+        "title": "منصة مراجعة العقود بالذكاء الاصطناعي تقلص وقت العناية القانونية الواجبة بنسبة 90%",
+        "summary": "أكملت منصة Luminance للذكاء الاصطناعي مراجعة 85,000 عقد في صفقة اندماج صيدلانية بقيمة 14 مليار دولار في 72 ساعة فقط، وهي عملية كانت تتطلب سابقاً فرقاً من أكثر من 50 محامياً يعملون لأشهر."
+      },
+      {
+        "title": "اليابان تطلق برنامجاً وطنياً للكشف المبكر عن سرطان البنكرياس بالذكاء الاصطناعي",
+        "summary": "أطلقت وزارة الصحة اليابانية برنامج فحص وطني يستخدم تحليل الذكاء الاصطناعي للتصوير المقطعي للكشف عن سرطان البنكرياس قبل عامين من ظهور الأعراض السريرية، يستهدف مبدئياً 10 ملايين بالغ فوق 50 عاماً."
+      },
+      {
+        "title": "الصين تسن أول قانون شامل لتنظيم الذكاء الاصطناعي في القرارات القضائية",
+        "summary": "أقر مجلس الشعب الوطني الصيني قانون تنظيم الذكاء الاصطناعي القضائي، مطالباً بتقارير شفافية لجميع أنظمة الذكاء الاصطناعي في المحاكم وعمليات تدقيق إلزامية للتحيز وحق المواطنين في الطعن بالقرارات القضائية المتأثرة بالذكاء الاصطناعي."
+      },
+      {
+        "title": "روبوت جراحي بالذكاء الاصطناعي يجري أول عملية تنظيرية مستقلة بالكامل",
+        "summary": "أفاد باحثون من جونز هوبكنز أن النظام الروبوتي STAR أجرى بنجاح عملية مفاغرة معوية تنظيرية مستقلة بالكامل على أنسجة حية، محققاً مقاييس دقة مماثلة للجراحين الخبراء في تجربة سريرية محكومة."
+      },
+      {
+        "title": "رابطة المحامين الدولية تصدر إطاراً أخلاقياً للذكاء الاصطناعي في الممارسة القانونية",
+        "summary": "نشرت IBA إرشادات أخلاقية ملزمة لاستخدام الذكاء الاصطناعي في الممارسة القانونية عبر 190 ولاية قضائية، تغطي حماية بيانات العملاء والتزامات الإفصاح عند إنشاء الذكاء الاصطناعي للوثائق القانونية ومعايير استراتيجية التقاضي."
+      }
+    ]
+  }
+}

@@ -1,0 +1,584 @@
+---
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+
+const labels: Record<string, Record<string, string>> = {
+  en: { title: 'Diagnose or Object?', subtitle: 'AI vs Humans in Medicine & Law — who does it better? Test your knowledge!', score: 'Score', of: 'of', aiBetter: 'AI Better', equal: 'Equal / Debated', humanBetter: 'Humans Better', correct: 'Correct!', wrong: 'Wrong!', playAgain: 'Play Again', next: 'Next Question', finalScore: 'Final Score', great: 'You really know AI in medicine and law!', good: 'Not bad — AI keeps surprising us in healthcare and legal!', tryHarder: 'The line between AI and human expertise keeps shifting!' },
+  es: { title: 'Diagnosticar u Objetar?', subtitle: 'IA vs Humanos en Medicina y Derecho — quien lo hace mejor? Pon a prueba tus conocimientos!', score: 'Puntos', of: 'de', aiBetter: 'IA Mejor', equal: 'Igual / Debatido', humanBetter: 'Humanos Mejor', correct: 'Correcto!', wrong: 'Incorrecto!', playAgain: 'Jugar de Nuevo', next: 'Siguiente', finalScore: 'Puntaje Final', great: 'Realmente conoces la IA en medicina y derecho!', good: 'No esta mal — la IA sigue sorprendiendonos en salud y legal!', tryHarder: 'La linea entre IA y experiencia humana sigue cambiando!' },
+  zh: { title: '诊断还是反对?', subtitle: 'AI vs 人类在医疗与法律中 - 谁做得更好？测试你的知识！', score: '得分', of: '/', aiBetter: 'AI更好', equal: '相当/有争议', humanBetter: '人类更好', correct: '正确!', wrong: '错误!', playAgain: '再玩一次', next: '下一题', finalScore: '最终得分', great: '你真的很了解医疗和法律中的AI!', good: '不错 - AI在医疗和法律中不断给我们惊喜!', tryHarder: 'AI和人类专业能力的界限在不断变化!' },
+  ru: { title: 'Диагноз или Возражение?', subtitle: 'ИИ против людей в медицине и праве — кто лучше? Проверьте свои знания!', score: 'Счёт', of: 'из', aiBetter: 'ИИ лучше', equal: 'Равны / Спорно', humanBetter: 'Люди лучше', correct: 'Верно!', wrong: 'Неверно!', playAgain: 'Играть снова', next: 'Далее', finalScore: 'Итоговый счёт', great: 'Вы отлично разбираетесь в ИИ в медицине и праве!', good: 'Неплохо — ИИ продолжает удивлять в здравоохранении и юриспруденции!', tryHarder: 'Грань между ИИ и человеческой экспертизой постоянно смещается!' },
+  pt: { title: 'Diagnosticar ou Objetar?', subtitle: 'IA vs Humanos em Medicina e Direito — quem faz melhor? Teste seu conhecimento!', score: 'Pontos', of: 'de', aiBetter: 'IA Melhor', equal: 'Igual / Debatido', humanBetter: 'Humanos Melhor', correct: 'Correto!', wrong: 'Errado!', playAgain: 'Jogar Novamente', next: 'Proxima', finalScore: 'Pontuacao Final', great: 'Voce realmente entende de IA em medicina e direito!', good: 'Nada mal — a IA continua nos surpreendendo na saude e no juridico!', tryHarder: 'A linha entre IA e experiencia humana continua mudando!' },
+  ar: { title: 'تشخيص أم اعتراض؟', subtitle: 'الذكاء الاصطناعي ضد البشر في الطب والقانون - من يفعلها أفضل؟ اختبر معرفتك!', score: 'النقاط', of: 'من', aiBetter: 'الذكاء الاصطناعي أفضل', equal: 'متساوٍ / مثير للجدل', humanBetter: 'البشر أفضل', correct: 'صحيح!', wrong: 'خطأ!', playAgain: 'العب مرة أخرى', next: 'التالي', finalScore: 'النتيجة النهائية', great: 'أنت حقاً تعرف الذكاء الاصطناعي في الطب والقانون!', good: 'ليس سيئاً - الذكاء الاصطناعي يواصل مفاجأتنا في الصحة والقانون!', tryHarder: 'الخط بين الذكاء الاصطناعي والخبرة البشرية يتغير باستمرار!' },
+};
+const t = labels[lang] || labels.en;
+const tJson = JSON.stringify(t);
+---
+
+<section class="mq-section" id="med-legal-quiz">
+  <div class="mq-container">
+    <h2 class="mq-title">{t.title}</h2>
+    <p class="mq-subtitle">{t.subtitle}</p>
+
+    <div class="mq-score-bar">
+      <span class="mq-score-label">{t.score}: <strong id="mq-score">0</strong> <span id="mq-of-total"></span></span>
+      <div class="mq-progress-wrap">
+        <div class="mq-progress-bar" id="mq-progress"></div>
+      </div>
+    </div>
+
+    <div class="mq-question-card" id="mq-question-card">
+      <p class="mq-question-text" id="mq-question"></p>
+      <div class="mq-options" id="mq-options"></div>
+      <div class="mq-feedback mq-hidden" id="mq-feedback"></div>
+      <p class="mq-funfact mq-hidden" id="mq-funfact"></p>
+      <button class="mq-btn-next mq-hidden" id="mq-next">{t.next}</button>
+    </div>
+
+    <div class="mq-final mq-hidden" id="mq-final">
+      <div class="mq-final-score" id="mq-final-score"></div>
+      <p class="mq-final-msg" id="mq-final-msg"></p>
+      <button class="mq-btn-play" onclick="location.reload()">{t.playAgain}</button>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ tJson, lang }}>
+const t = JSON.parse(tJson);
+
+const questions = [
+  {
+    q: {
+      en: "Reading chest X-rays for pneumonia detection",
+      es: "Lectura de radiografias de torax para deteccion de neumonia",
+      zh: "读取胸部X光片检测肺炎",
+      ru: "Чтение рентгеновских снимков грудной клетки для выявления пневмонии",
+      pt: "Leitura de radiografias toracicas para deteccao de pneumonia",
+      ar: "قراءة صور الأشعة السينية للصدر لاكتشاف الالتهاب الرئوي"
+    },
+    a: "ai",
+    fact: {
+      en: "Stanford's CheXNet AI achieved 94% accuracy in detecting pneumonia from chest X-rays, compared to 88% for radiologists. Published in 2017, it was one of the first AI systems to outperform doctors in medical imaging.",
+      es: "CheXNet de Stanford logro un 94% de precision en la deteccion de neumonia en radiografias, frente al 88% de los radiologos. Publicado en 2017, fue uno de los primeros sistemas de IA en superar a los medicos.",
+      zh: "斯坦福的CheXNet AI在胸部X光片检测肺炎方面达到94%的准确率，而放射科医生为88%。2017年发表，是首批在医学影像中超越医生的AI系统之一。",
+      ru: "CheXNet от Стэнфорда достиг 94% точности в обнаружении пневмонии на рентгенограммах, тогда как у радиологов — 88%. Опубликовано в 2017, это одна из первых систем ИИ, превзошедших врачей.",
+      pt: "O CheXNet de Stanford alcancou 94% de precisao na deteccao de pneumonia em radiografias, contra 88% dos radiologistas. Publicado em 2017, foi um dos primeiros sistemas de IA a superar medicos.",
+      ar: "حقق CheXNet من ستانفورد دقة 94% في اكتشاف الالتهاب الرئوي من صور الأشعة السينية، مقارنة بـ 88% للأطباء. نُشر في 2017 وكان من أوائل أنظمة الذكاء الاصطناعي التي تفوقت على الأطباء."
+    }
+  },
+  {
+    q: {
+      en: "Empathizing with a grieving patient after a terminal diagnosis",
+      es: "Empatizar con un paciente en duelo tras un diagnostico terminal",
+      zh: "在终末诊断后对悲痛的患者表示同理心",
+      ru: "Сопереживание горюющему пациенту после терминального диагноза",
+      pt: "Demonstrar empatia com um paciente em luto apos diagnostico terminal",
+      ar: "التعاطف مع مريض حزين بعد تشخيص مرض عضال"
+    },
+    a: "human",
+    fact: {
+      en: "While AI chatbots can simulate empathetic responses, genuine emotional connection with patients in crisis requires human intuition, lived experience, and authentic compassion that AI cannot replicate.",
+      es: "Aunque los chatbots de IA pueden simular respuestas empaticas, la conexion emocional genuina con pacientes en crisis requiere intuicion humana y compasion autentica que la IA no puede replicar.",
+      zh: "虽然AI聊天机器人可以模拟共情回应，但与危机中患者的真正情感连接需要人类直觉、生活经验和AI无法复制的真实同情心。",
+      ru: "Хотя ИИ-чатботы могут имитировать эмпатические ответы, подлинная эмоциональная связь с пациентами в кризисе требует человеческой интуиции и сострадания, которые ИИ не может воспроизвести.",
+      pt: "Embora chatbots de IA possam simular respostas empaticas, a conexao emocional genuina com pacientes em crise requer intuicao humana e compaixao autentica que a IA nao pode replicar.",
+      ar: "بينما يمكن لروبوتات الدردشة محاكاة استجابات متعاطفة، فإن التواصل العاطفي الحقيقي مع المرضى في الأزمات يتطلب حدساً بشرياً وتعاطفاً حقيقياً لا يمكن للذكاء الاصطناعي تكراره."
+    }
+  },
+  {
+    q: {
+      en: "Reviewing 10,000 legal contracts for specific clauses",
+      es: "Revisar 10,000 contratos legales buscando clausulas especificas",
+      zh: "审查10,000份法律合同中的特定条款",
+      ru: "Проверка 10 000 юридических контрактов на наличие определённых условий",
+      pt: "Revisar 10.000 contratos legais em busca de clausulas especificas",
+      ar: "مراجعة 10,000 عقد قانوني للبحث عن بنود محددة"
+    },
+    a: "ai",
+    fact: {
+      en: "AI contract review tools like Kira Systems and Luminance can review 10,000 contracts in minutes with 95%+ accuracy, a task that would take a team of lawyers weeks. JPMorgan's COIN system reviews contracts in seconds that previously took 360,000 hours of lawyer time annually.",
+      es: "Herramientas de IA como Kira Systems pueden revisar 10,000 contratos en minutos con mas del 95% de precision, una tarea que tomaria semanas a un equipo de abogados. El sistema COIN de JPMorgan revisa contratos en segundos.",
+      zh: "Kira Systems和Luminance等AI合同审查工具可以在几分钟内以95%以上的准确率审查10,000份合同，这项任务人类律师团队需要数周。摩根大通的COIN系统在几秒内完成以前每年需要360,000小时律师时间的工作。",
+      ru: "ИИ-инструменты для проверки контрактов, такие как Kira Systems, могут проверить 10 000 контрактов за минуты с точностью более 95%. Система COIN от JPMorgan проверяет контракты за секунды вместо 360 000 часов юристов в год.",
+      pt: "Ferramentas de IA como Kira Systems podem revisar 10.000 contratos em minutos com mais de 95% de precisao. O sistema COIN do JPMorgan revisa contratos em segundos que antes levavam 360.000 horas de trabalho de advogados por ano.",
+      ar: "يمكن لأدوات مراجعة العقود بالذكاء الاصطناعي مثل Kira Systems مراجعة 10,000 عقد في دقائق بدقة تتجاوز 95%، وهي مهمة تستغرق أسابيع من فريق محامين. نظام COIN من JPMorgan يراجع العقود في ثوانٍ."
+    }
+  },
+  {
+    q: {
+      en: "Cross-examining a witness in a courtroom trial",
+      es: "Interrogar a un testigo en un juicio",
+      zh: "在法庭审判中交叉询问证人",
+      ru: "Перекрёстный допрос свидетеля в суде",
+      pt: "Interrogar uma testemunha em julgamento",
+      ar: "استجواب شاهد في محكمة"
+    },
+    a: "human",
+    fact: {
+      en: "Cross-examination requires reading body language, adapting strategy in real-time based on emotional cues, building rapport with jurors, and making split-second tactical decisions. This remains a uniquely human legal skill that AI cannot perform.",
+      es: "El interrogatorio requiere leer el lenguaje corporal, adaptar la estrategia en tiempo real, establecer conexion con los jurados y tomar decisiones tacticas instantaneas. Es una habilidad legal unicamente humana.",
+      zh: "交叉询问需要读取肢体语言、根据情绪线索实时调整策略、与陪审员建立信任关系，以及做出瞬间战术决策。这仍然是AI无法执行的独特人类法律技能。",
+      ru: "Перекрёстный допрос требует чтения языка тела, адаптации стратегии в реальном времени и мгновенных тактических решений. Это остаётся уникально человеческим юридическим навыком.",
+      pt: "O interrogatorio requer leitura de linguagem corporal, adaptacao de estrategia em tempo real e decisoes taticas instantaneas. Permanece uma habilidade juridica unicamente humana.",
+      ar: "يتطلب الاستجواب قراءة لغة الجسد وتكييف الاستراتيجية في الوقت الفعلي واتخاذ قرارات تكتيكية فورية. تبقى مهارة قانونية بشرية فريدة."
+    }
+  },
+  {
+    q: {
+      en: "Detecting melanoma from dermoscopic skin photos",
+      es: "Detectar melanoma a partir de fotos dermatoscopicas de la piel",
+      zh: "从皮肤镜照片中检测黑色素瘤",
+      ru: "Обнаружение меланомы по дерматоскопическим фото кожи",
+      pt: "Detectar melanoma a partir de fotos dermatoscopicas da pele",
+      ar: "اكتشاف الميلانوما من صور الجلد بالمنظار الجلدي"
+    },
+    a: "ai",
+    fact: {
+      en: "A 2018 study in Annals of Oncology showed a deep learning CNN detected melanoma with 95% accuracy vs 86.6% for dermatologists. The AI system was trained on over 100,000 dermoscopic images and outperformed 58 international dermatologists.",
+      es: "Un estudio de 2018 en Annals of Oncology mostro que una CNN de aprendizaje profundo detecto melanoma con 95% de precision vs 86.6% para dermatologos, superando a 58 dermatologos internacionales.",
+      zh: "2018年《肿瘤学年鉴》的一项研究显示，深度学习CNN检测黑色素瘤的准确率为95%，而皮肤科医生为86.6%。该AI系统在超过10万张皮肤镜图像上训练，超越了58位国际皮肤科医生。",
+      ru: "Исследование 2018 года в Annals of Oncology показало, что ИИ обнаруживает меланому с точностью 95% против 86,6% у дерматологов. Система превзошла 58 международных дерматологов.",
+      pt: "Um estudo de 2018 nos Annals of Oncology mostrou que uma CNN de aprendizado profundo detectou melanoma com 95% de precisao vs 86,6% dos dermatologistas, superando 58 dermatologistas internacionais.",
+      ar: "أظهرت دراسة 2018 في حوليات الأورام أن شبكة عصبية عميقة اكتشفت الميلانوما بدقة 95% مقابل 86.6% لأطباء الجلد، متفوقة على 58 طبيب جلد دولي."
+    }
+  },
+  {
+    q: {
+      en: "Interpreting ambiguous legal precedent in a novel case",
+      es: "Interpretar precedente legal ambiguo en un caso novedoso",
+      zh: "在新型案件中解释模糊的法律先例",
+      ru: "Интерпретация неоднозначного правового прецедента в новом деле",
+      pt: "Interpretar precedente legal ambiguo em um caso inedito",
+      ar: "تفسير سابقة قانونية غامضة في قضية جديدة"
+    },
+    a: "equal",
+    fact: {
+      en: "AI tools like CaseText and ROSS Intelligence can find relevant precedents faster, but interpretation of ambiguous law remains debated. In a 2023 study, GPT-4 matched law graduates on bar exam questions, but novel legal reasoning still benefits from human judicial wisdom and contextual understanding.",
+      es: "Las herramientas de IA pueden encontrar precedentes mas rapido, pero la interpretacion de leyes ambiguas sigue siendo debatida. En 2023, GPT-4 igualo a graduados de derecho en el examen de abogacia, pero el razonamiento legal novedoso aun se beneficia de la sabiduria judicial humana.",
+      zh: "CaseText和ROSS Intelligence等AI工具可以更快找到相关先例，但对模糊法律的解释仍有争议。2023年研究中，GPT-4在律师资格考试问题上与法律毕业生持平，但新颖的法律推理仍受益于人类的司法智慧。",
+      ru: "ИИ-инструменты находят прецеденты быстрее, но интерпретация неоднозначного права остаётся дискуссионной. В 2023 GPT-4 сравнялся с выпускниками юрфака на экзамене адвокатуры, но новое правовое рассуждение требует человеческой мудрости.",
+      pt: "Ferramentas de IA encontram precedentes mais rapido, mas a interpretacao de leis ambiguas permanece debatida. Em 2023, o GPT-4 igualou graduados em direito no exame da ordem, mas o raciocinio juridico inovador ainda se beneficia da sabedoria judicial humana.",
+      ar: "يمكن لأدوات الذكاء الاصطناعي العثور على سوابق أسرع، لكن تفسير القوانين الغامضة لا يزال محل نقاش. في 2023، تساوى GPT-4 مع خريجي القانون في امتحان المحاماة، لكن التفكير القانوني المبتكر يستفيد من الحكمة القضائية البشرية."
+    }
+  },
+  {
+    q: {
+      en: "Predicting which drug compounds will bind to a target protein",
+      es: "Predecir que compuestos farmacologicos se uniran a una proteina objetivo",
+      zh: "预测哪些药物化合物会与靶蛋白结合",
+      ru: "Предсказание, какие лекарственные соединения свяжутся с целевым белком",
+      pt: "Prever quais compostos farmaceuticos se ligarao a uma proteina-alvo",
+      ar: "التنبؤ بالمركبات الدوائية التي سترتبط ببروتين مستهدف"
+    },
+    a: "ai",
+    fact: {
+      en: "DeepMind's AlphaFold 2 revolutionized drug discovery by predicting protein structures with atomic accuracy. Insilico Medicine used AI to discover a novel drug candidate for idiopathic pulmonary fibrosis in just 18 months — a process that typically takes 4-5 years.",
+      es: "AlphaFold 2 de DeepMind revoluciono el descubrimiento de farmacos. Insilico Medicine uso IA para descubrir un candidato a farmaco para fibrosis pulmonar en solo 18 meses, un proceso que normalmente toma 4-5 anos.",
+      zh: "DeepMind的AlphaFold 2通过以原子级精度预测蛋白质结构，革新了药物发现。Insilico Medicine仅用18个月就用AI发现了特发性肺纤维化的新型候选药物——这一过程通常需要4-5年。",
+      ru: "AlphaFold 2 от DeepMind произвёл революцию в открытии лекарств. Insilico Medicine с помощью ИИ обнаружила кандидата в лекарства от лёгочного фиброза за 18 месяцев вместо обычных 4-5 лет.",
+      pt: "O AlphaFold 2 do DeepMind revolucionou a descoberta de farmacos. A Insilico Medicine usou IA para descobrir um candidato a farmaco para fibrose pulmonar em apenas 18 meses — processo que normalmente leva 4-5 anos.",
+      ar: "أحدث AlphaFold 2 من DeepMind ثورة في اكتشاف الأدوية. استخدمت Insilico Medicine الذكاء الاصطناعي لاكتشاف مرشح دوائي جديد لتليف الرئة في 18 شهراً فقط بدلاً من 4-5 سنوات."
+    }
+  },
+  {
+    q: {
+      en: "Performing delicate brain surgery requiring real-time adaptation",
+      es: "Realizar cirugia cerebral delicada que requiere adaptacion en tiempo real",
+      zh: "执行需要实时适应的精细脑部手术",
+      ru: "Проведение деликатной операции на головном мозге с адаптацией в реальном времени",
+      pt: "Realizar cirurgia cerebral delicada que requer adaptacao em tempo real",
+      ar: "إجراء جراحة دماغية دقيقة تتطلب تكيفاً في الوقت الفعلي"
+    },
+    a: "human",
+    fact: {
+      en: "While surgical robots like da Vinci assist surgeons with precision, brain surgery requires real-time judgment calls when encountering unexpected anatomy or complications. Neurosurgeons combine decades of training with intuition that current AI cannot match for autonomous decisions.",
+      es: "Aunque robots quirurgicos como da Vinci asisten con precision, la cirugia cerebral requiere decisiones en tiempo real ante complicaciones inesperadas. Los neurocirujanos combinan decadas de formacion con intuicion que la IA actual no puede igualar.",
+      zh: "虽然达芬奇等手术机器人帮助外科医生提高精确度，但脑部手术在遇到意外解剖结构或并发症时需要实时判断。神经外科医生将数十年的训练与直觉相结合，目前AI无法匹配自主决策。",
+      ru: "Хирургические роботы da Vinci помогают с точностью, но хирургия мозга требует решений в реальном времени при неожиданных осложнениях. Нейрохирурги сочетают десятилетия обучения с интуицией, которую ИИ не может воспроизвести.",
+      pt: "Embora robos cirurgicos como da Vinci auxiliem com precisao, a cirurgia cerebral requer decisoes em tempo real diante de complicacoes inesperadas. Neurocirurgioes combinam decadas de treinamento com intuicao que a IA atual nao pode igualar.",
+      ar: "بينما تساعد الروبوتات الجراحية مثل da Vinci في الدقة، تتطلب جراحة الدماغ اتخاذ قرارات فورية عند مواجهة مضاعفات غير متوقعة. يجمع جراحو الأعصاب بين عقود من التدريب والحدس الذي لا يستطيع الذكاء الاصطناعي مطابقته."
+    }
+  },
+  {
+    q: {
+      en: "Analyzing retinal scans to detect diabetic retinopathy",
+      es: "Analizar escaneos de retina para detectar retinopatia diabetica",
+      zh: "分析视网膜扫描以检测糖尿病视网膜病变",
+      ru: "Анализ сканов сетчатки для выявления диабетической ретинопатии",
+      pt: "Analisar exames de retina para detectar retinopatia diabetica",
+      ar: "تحليل فحوصات الشبكية لاكتشاف اعتلال الشبكية السكري"
+    },
+    a: "ai",
+    fact: {
+      en: "Google Health's AI system for diabetic retinopathy screening achieved 90% sensitivity and 98% specificity — matching or exceeding ophthalmologists. The FDA approved IDx-DR in 2018 as the first AI system to make diagnostic decisions without physician oversight.",
+      es: "El sistema de IA de Google Health para cribado de retinopatia diabetica logro 90% de sensibilidad y 98% de especificidad. La FDA aprobo IDx-DR en 2018 como el primer sistema de IA para diagnosticos sin supervision medica.",
+      zh: "谷歌健康的糖尿病视网膜病变筛查AI系统达到了90%的灵敏度和98%的特异性——与眼科医生持平或更好。FDA在2018年批准IDx-DR为首个无需医生监督即可做出诊断决定的AI系统。",
+      ru: "ИИ-система Google Health для скрининга диабетической ретинопатии достигла 90% чувствительности и 98% специфичности. FDA одобрила IDx-DR в 2018 как первую ИИ-систему для диагностики без контроля врача.",
+      pt: "O sistema de IA do Google Health para triagem de retinopatia diabetica alcancou 90% de sensibilidade e 98% de especificidade. A FDA aprovou o IDx-DR em 2018 como o primeiro sistema de IA para decisoes diagnosticas sem supervisao medica.",
+      ar: "حقق نظام Google Health للذكاء الاصطناعي لفحص اعتلال الشبكية السكري حساسية 90% ونوعية 98%. وافقت FDA على IDx-DR في 2018 كأول نظام ذكاء اصطناعي يتخذ قرارات تشخيصية دون إشراف طبيب."
+    }
+  },
+  {
+    q: {
+      en: "Negotiating a plea bargain considering the defendant's personal circumstances",
+      es: "Negociar un acuerdo de declaracion de culpabilidad considerando las circunstancias personales del acusado",
+      zh: "考虑被告个人情况进行认罪协商",
+      ru: "Ведение переговоров о сделке с правосудием с учётом личных обстоятельств обвиняемого",
+      pt: "Negociar um acordo de confissao considerando as circunstancias pessoais do reu",
+      ar: "التفاوض على صفقة إقرار بالذنب مع مراعاة الظروف الشخصية للمتهم"
+    },
+    a: "human",
+    fact: {
+      en: "Plea negotiations require understanding human psychology, cultural context, and the defendant's life story. Defense attorneys must balance legal strategy with compassion and ethical duties that require genuine human judgment and emotional intelligence.",
+      es: "Las negociaciones de declaracion de culpabilidad requieren entender la psicologia humana, el contexto cultural y la historia de vida del acusado. Los abogados defensores deben equilibrar estrategia legal con compasion y deberes eticos.",
+      zh: "认罪谈判需要理解人类心理学、文化背景和被告的人生故事。辩护律师必须在法律策略与同情心和伦理义务之间取得平衡，这需要真正的人类判断力和情商。",
+      ru: "Переговоры о сделке требуют понимания человеческой психологии, культурного контекста и истории жизни обвиняемого. Адвокаты должны балансировать стратегию с состраданием и этическими обязанностями.",
+      pt: "As negociacoes de acordo requerem compreensao da psicologia humana, contexto cultural e historia de vida do reu. Os advogados de defesa devem equilibrar estrategia legal com compaixao e deveres eticos.",
+      ar: "تتطلب مفاوضات الإقرار بالذنب فهم علم النفس البشري والسياق الثقافي وقصة حياة المتهم. يجب على محامي الدفاع موازنة الاستراتيجية القانونية مع التعاطف والواجبات الأخلاقية."
+    }
+  },
+  {
+    q: {
+      en: "Predicting recidivism risk for parole decisions",
+      es: "Predecir el riesgo de reincidencia para decisiones de libertad condicional",
+      zh: "预测假释决定中的再犯风险",
+      ru: "Предсказание риска рецидивизма для решений об условном освобождении",
+      pt: "Prever risco de reincidencia para decisoes de liberdade condicional",
+      ar: "التنبؤ بخطر العودة إلى الجريمة لقرارات الإفراج المشروط"
+    },
+    a: "equal",
+    fact: {
+      en: "COMPAS and similar algorithms predict recidivism, but ProPublica's 2016 investigation found racial bias — the system was twice as likely to falsely label Black defendants as high-risk. This remains one of the most debated uses of AI in the justice system.",
+      es: "COMPAS y algoritmos similares predicen reincidencia, pero la investigacion de ProPublica en 2016 encontro sesgo racial — el sistema tenia el doble de probabilidad de etiquetar falsamente a acusados negros como alto riesgo. Sigue siendo uno de los usos mas debatidos de la IA en justicia.",
+      zh: "COMPAS等算法预测再犯率，但ProPublica 2016年的调查发现种族偏见——该系统将黑人被告错误标记为高风险的可能性是两倍。这仍然是AI在司法系统中最受争议的应用之一。",
+      ru: "COMPAS и подобные алгоритмы предсказывают рецидивизм, но расследование ProPublica 2016 выявило расовую предвзятость — система вдвое чаще ошибочно относила чернокожих к группе высокого риска. Это один из самых дискуссионных вопросов ИИ в юстиции.",
+      pt: "COMPAS e algoritmos similares preveem reincidencia, mas a investigacao da ProPublica em 2016 encontrou vies racial — o sistema tinha o dobro de probabilidade de rotular falsamente reus negros como alto risco. Permanece um dos usos mais debatidos de IA na justica.",
+      ar: "تتنبأ خوارزميات COMPAS بالعودة للجريمة، لكن تحقيق ProPublica في 2016 وجد تحيزاً عرقياً — كان النظام أكثر عرضة بمرتين لتصنيف المتهمين السود خطأً كمرتفعي الخطورة. يبقى أحد أكثر استخدامات الذكاء الاصطناعي إثارة للجدل في العدالة."
+    }
+  },
+  {
+    q: {
+      en: "Identifying drug interactions across a patient's multiple medications",
+      es: "Identificar interacciones medicamentosas entre multiples medicamentos de un paciente",
+      zh: "识别患者多种药物之间的药物相互作用",
+      ru: "Выявление лекарственных взаимодействий среди множества препаратов пациента",
+      pt: "Identificar interacoes medicamentosas entre multiplos medicamentos de um paciente",
+      ar: "تحديد التفاعلات الدوائية بين أدوية المريض المتعددة"
+    },
+    a: "ai",
+    fact: {
+      en: "AI drug interaction checkers can cross-reference thousands of medications simultaneously. A 2019 study showed AI systems caught 85% of potentially dangerous drug interactions that pharmacists missed, especially in patients taking 5+ medications.",
+      es: "Los verificadores de interacciones medicamentosas por IA pueden cruzar miles de medicamentos simultaneamente. Un estudio de 2019 mostro que los sistemas de IA detectaron el 85% de las interacciones peligrosas que los farmaceuticos pasaron por alto.",
+      zh: "AI药物相互作用检查器可以同时交叉引用数千种药物。2019年的一项研究显示，AI系统发现了药剂师遗漏的85%潜在危险药物相互作用，尤其是在服用5种以上药物的患者中。",
+      ru: "ИИ-системы проверки лекарственных взаимодействий могут перекрёстно проверять тысячи препаратов одновременно. Исследование 2019 показало, что ИИ выявил 85% опасных взаимодействий, пропущенных фармацевтами.",
+      pt: "Verificadores de interacoes medicamentosas por IA podem cruzar milhares de medicamentos simultaneamente. Um estudo de 2019 mostrou que sistemas de IA detectaram 85% das interacoes perigosas que farmaceuticos perderam.",
+      ar: "يمكن لأنظمة فحص التفاعلات الدوائية بالذكاء الاصطناعي مقارنة آلاف الأدوية في وقت واحد. أظهرت دراسة 2019 أن أنظمة الذكاء الاصطناعي اكتشفت 85% من التفاعلات الخطرة التي فاتت الصيادلة."
+    }
+  },
+  {
+    q: {
+      en: "Predicting case outcomes based on historical court data",
+      es: "Predecir resultados de casos basandose en datos historicos de tribunales",
+      zh: "基于历史法院数据预测案件结果",
+      ru: "Предсказание исходов дел на основе исторических судебных данных",
+      pt: "Prever resultados de casos com base em dados historicos de tribunais",
+      ar: "التنبؤ بنتائج القضايا بناءً على بيانات المحاكم التاريخية"
+    },
+    a: "ai",
+    fact: {
+      en: "A 2016 University College London study showed AI could predict European Court of Human Rights decisions with 79% accuracy by analyzing case text. Lex Machina and Premonition AI analyze millions of cases to predict outcomes, helping lawyers choose strategies and estimate timelines.",
+      es: "Un estudio de 2016 de UCL mostro que la IA podia predecir decisiones del Tribunal Europeo de Derechos Humanos con 79% de precision. Lex Machina y Premonition AI analizan millones de casos para predecir resultados.",
+      zh: "2016年伦敦大学学院的研究显示，AI通过分析案件文本，可以以79%的准确率预测欧洲人权法院的判决。Lex Machina和Premonition AI分析数百万案件来预测结果，帮助律师选择策略。",
+      ru: "Исследование UCL 2016 показало, что ИИ может предсказывать решения Европейского суда по правам человека с точностью 79%. Lex Machina и Premonition AI анализируют миллионы дел для прогнозирования исходов.",
+      pt: "Um estudo de 2016 da UCL mostrou que a IA poderia prever decisoes do Tribunal Europeu de Direitos Humanos com 79% de precisao. Lex Machina e Premonition AI analisam milhoes de casos para prever resultados.",
+      ar: "أظهرت دراسة 2016 من جامعة لندن أن الذكاء الاصطناعي يمكنه التنبؤ بقرارات المحكمة الأوروبية لحقوق الإنسان بدقة 79%. يحلل Lex Machina وPremonition AI ملايين القضايا للتنبؤ بالنتائج."
+    }
+  },
+  {
+    q: {
+      en: "Detecting early-stage pancreatic cancer from CT scans",
+      es: "Detectar cancer de pancreas en etapa temprana a partir de tomografias",
+      zh: "从CT扫描中检测早期胰腺癌",
+      ru: "Обнаружение рака поджелудочной железы на ранней стадии по КТ-снимкам",
+      pt: "Detectar cancer de pancreas em estagio inicial a partir de tomografias",
+      ar: "اكتشاف سرطان البنكرياس في مراحله المبكرة من فحوصات التصوير المقطعي"
+    },
+    a: "ai",
+    fact: {
+      en: "MIT and Harvard researchers developed an AI system in 2023 that detects pancreatic cancer up to 3 years before clinical diagnosis with 95% sensitivity. Pancreatic cancer has only a 12% five-year survival rate, making early detection crucial — and AI outperforms human radiologists at this task.",
+      es: "Investigadores de MIT y Harvard desarrollaron un sistema de IA en 2023 que detecta cancer de pancreas hasta 3 anos antes del diagnostico clinico con 95% de sensibilidad. La tasa de supervivencia a 5 anos es solo del 12%.",
+      zh: "MIT和哈佛的研究人员在2023年开发了一个AI系统，能在临床诊断前最多3年检测出胰腺癌，灵敏度为95%。胰腺癌的5年生存率仅为12%，使得早期检测至关重要——而AI在这项任务上优于人类放射科医生。",
+      ru: "Исследователи MIT и Гарварда в 2023 разработали ИИ-систему, обнаруживающую рак поджелудочной железы за 3 года до клинического диагноза с чувствительностью 95%. 5-летняя выживаемость составляет лишь 12%.",
+      pt: "Pesquisadores do MIT e Harvard desenvolveram um sistema de IA em 2023 que detecta cancer de pancreas ate 3 anos antes do diagnostico clinico com 95% de sensibilidade. A taxa de sobrevivencia em 5 anos e de apenas 12%.",
+      ar: "طور باحثون من MIT وهارفارد نظام ذكاء اصطناعي في 2023 يكتشف سرطان البنكرياس قبل التشخيص السريري بـ 3 سنوات بحساسية 95%. معدل البقاء على قيد الحياة لمدة 5 سنوات هو 12% فقط."
+    }
+  },
+  {
+    q: {
+      en: "Drafting a personalized will that reflects a client's unique family dynamics",
+      es: "Redactar un testamento personalizado que refleje las dinamicas familiares unicas del cliente",
+      zh: "起草反映客户独特家庭关系的个性化遗嘱",
+      ru: "Составление персонализированного завещания с учётом уникальной семейной динамики клиента",
+      pt: "Redigir um testamento personalizado que reflita as dinamicas familiares unicas do cliente",
+      ar: "صياغة وصية شخصية تعكس ديناميكيات الأسرة الفريدة للعميل"
+    },
+    a: "human",
+    fact: {
+      en: "While AI can generate basic will templates, estate planning involving blended families, special needs trusts, business succession, and complex tax strategies requires nuanced understanding of family relationships and long-term goals that only experienced estate attorneys can provide.",
+      es: "Aunque la IA puede generar plantillas basicas de testamentos, la planificacion patrimonial que involucra familias reconstituidas, fideicomisos y sucesion empresarial requiere una comprension matizada que solo abogados experimentados pueden proporcionar.",
+      zh: "虽然AI可以生成基本遗嘱模板，但涉及重组家庭、特殊需求信托、企业继承和复杂税务策略的遗产规划需要对家庭关系和长期目标的细致理解，只有经验丰富的遗产律师才能提供。",
+      ru: "ИИ может генерировать шаблоны завещаний, но планирование наследства для смешанных семей, трастов и бизнеса требует нюансированного понимания семейных отношений и долгосрочных целей, которое обеспечивают только опытные адвокаты.",
+      pt: "Embora a IA possa gerar modelos basicos de testamentos, o planejamento sucessorio envolvendo familias reconstituidas, trustes e sucessao empresarial requer compreensao matizada que apenas advogados experientes podem fornecer.",
+      ar: "بينما يمكن للذكاء الاصطناعي إنشاء نماذج وصايا أساسية، فإن التخطيط العقاري الذي يشمل عائلات مختلطة وصناديق ذوي الاحتياجات الخاصة والتخطيط الضريبي المعقد يتطلب فهماً دقيقاً للعلاقات الأسرية لا يمكن أن يوفره سوى محامون متمرسون."
+    }
+  },
+  {
+    q: {
+      en: "Monitoring ICU patients for signs of sepsis 24/7",
+      es: "Monitorear pacientes en UCI buscando senales de sepsis las 24 horas",
+      zh: "全天候监测ICU患者的败血症迹象",
+      ru: "Круглосуточный мониторинг пациентов реанимации на признаки сепсиса",
+      pt: "Monitorar pacientes de UTI em busca de sinais de sepse 24/7",
+      ar: "مراقبة مرضى العناية المركزة على مدار الساعة للكشف عن علامات الإنتان"
+    },
+    a: "ai",
+    fact: {
+      en: "AI sepsis prediction systems like TREWS (Targeted Real-time Early Warning Score) at Johns Hopkins can detect sepsis up to 12 hours before clinical onset, reducing mortality by 18.2%. Unlike human nurses, AI monitors every vital sign simultaneously without fatigue.",
+      es: "Sistemas de prediccion de sepsis como TREWS de Johns Hopkins pueden detectar sepsis hasta 12 horas antes del inicio clinico, reduciendo la mortalidad en un 18.2%. A diferencia de las enfermeras humanas, la IA monitorea cada signo vital simultaneamente sin fatiga.",
+      zh: "约翰斯·霍普金斯大学的TREWS等AI败血症预测系统可以在临床发病前最多12小时检测败血症，将死亡率降低18.2%。与人类护士不同，AI可以同时不知疲倦地监测每个生命体征。",
+      ru: "ИИ-системы прогнозирования сепсиса, такие как TREWS в Университете Джонса Хопкинса, обнаруживают сепсис за 12 часов до клинического начала, снижая смертность на 18,2%. В отличие от медсестёр, ИИ контролирует все показатели без усталости.",
+      pt: "Sistemas de predicao de sepse como TREWS da Johns Hopkins podem detectar sepse ate 12 horas antes do inicio clinico, reduzindo a mortalidade em 18,2%. Diferente de enfermeiros humanos, a IA monitora cada sinal vital simultaneamente sem fadiga.",
+      ar: "يمكن لأنظمة التنبؤ بالإنتان مثل TREWS في جونز هوبكنز اكتشاف الإنتان قبل 12 ساعة من البداية السريرية، مما يقلل الوفيات بنسبة 18.2%. على عكس الممرضات البشريات، يراقب الذكاء الاصطناعي كل علامة حيوية في وقت واحد دون إرهاق."
+    }
+  },
+  {
+    q: {
+      en: "Deciding whether a medical malpractice case has merit based on ethical considerations",
+      es: "Decidir si un caso de negligencia medica tiene merito basandose en consideraciones eticas",
+      zh: "基于伦理考虑判断医疗事故案件是否有价值",
+      ru: "Определение обоснованности дела о врачебной халатности с учётом этических соображений",
+      pt: "Decidir se um caso de negligencia medica tem merito com base em consideracoes eticas",
+      ar: "تحديد ما إذا كانت قضية سوء الممارسة الطبية لها أساس بناءً على اعتبارات أخلاقية"
+    },
+    a: "human",
+    fact: {
+      en: "Medical malpractice cases at the intersection of medicine and law require understanding both clinical standards of care and legal negligence frameworks, plus the ability to weigh emotional suffering and community standards — a complex ethical judgment that remains uniquely human.",
+      es: "Los casos de negligencia medica en la interseccion de medicina y derecho requieren entender estandares clinicos de atencion y marcos legales de negligencia, ademas de la capacidad de evaluar el sufrimiento emocional — un juicio etico complejo exclusivamente humano.",
+      zh: "医疗过失案件处于医学和法律的交叉点，需要理解临床护理标准和法律过失框架，加上权衡情感痛苦和社区标准的能力——这是一种独特的人类复杂伦理判断。",
+      ru: "Дела о врачебной халатности на стыке медицины и права требуют понимания клинических стандартов и правовых рамок, а также способности оценивать эмоциональные страдания — сложное этическое суждение, остающееся уникально человеческим.",
+      pt: "Casos de negligencia medica na interseccao de medicina e direito requerem compreensao de padroes clinicos e marcos legais de negligencia, alem da capacidade de avaliar sofrimento emocional — um julgamento etico complexo exclusivamente humano.",
+      ar: "تتطلب قضايا سوء الممارسة الطبية عند تقاطع الطب والقانون فهم معايير الرعاية السريرية وأطر الإهمال القانوني، بالإضافة إلى القدرة على تقييم المعاناة العاطفية — حكم أخلاقي معقد يبقى بشرياً بشكل فريد."
+    }
+  }
+];
+
+let currentQ = 0;
+let score = 0;
+let shuffled = [];
+let answered = false;
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function init() {
+  shuffled = shuffle(questions);
+  currentQ = 0;
+  score = 0;
+  answered = false;
+  document.getElementById('mq-score').textContent = '0';
+  document.getElementById('mq-final').classList.add('mq-hidden');
+  document.getElementById('mq-question-card').classList.remove('mq-hidden');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answered = false;
+  const q = shuffled[currentQ];
+  document.getElementById('mq-question').textContent = q.q[lang] || q.q.en;
+  document.getElementById('mq-of-total').textContent = t.of + ' ' + shuffled.length;
+  document.getElementById('mq-feedback').classList.add('mq-hidden');
+  document.getElementById('mq-funfact').classList.add('mq-hidden');
+  document.getElementById('mq-next').classList.add('mq-hidden');
+
+  const progress = ((currentQ) / shuffled.length) * 100;
+  document.getElementById('mq-progress').style.width = progress + '%';
+
+  const optBox = document.getElementById('mq-options');
+  optBox.innerHTML =
+    '<button class="mq-opt" data-answer="ai"><span class="mq-opt-icon">🤖</span> ' + t.aiBetter + '</button>' +
+    '<button class="mq-opt mq-opt-mid" data-answer="equal"><span class="mq-opt-icon">⚖️</span> ' + t.equal + '</button>' +
+    '<button class="mq-opt" data-answer="human"><span class="mq-opt-icon">🧑‍⚕️</span> ' + t.humanBetter + '</button>';
+
+  optBox.querySelectorAll('.mq-opt').forEach(function(btn) {
+    btn.addEventListener('click', function() { checkAnswer(this.dataset.answer); });
+  });
+}
+
+function checkAnswer(selected) {
+  if (answered) return;
+  answered = true;
+  const q = shuffled[currentQ];
+  const correct = q.a;
+  const fb = document.getElementById('mq-feedback');
+  const ff = document.getElementById('mq-funfact');
+  fb.classList.remove('mq-hidden');
+  ff.classList.remove('mq-hidden');
+  ff.textContent = q.fact[lang] || q.fact.en;
+
+  const opts = document.querySelectorAll('.mq-opt');
+  opts.forEach(function(btn) {
+    if (btn.dataset.answer === correct) {
+      btn.classList.add('mq-opt-correct');
+    } else if (btn.dataset.answer === selected && selected !== correct) {
+      btn.classList.add('mq-opt-wrong');
+    }
+    btn.disabled = true;
+  });
+
+  if (selected === correct) {
+    score++;
+    document.getElementById('mq-score').textContent = score;
+    fb.textContent = t.correct;
+    fb.className = 'mq-feedback mq-fb-correct';
+  } else {
+    fb.textContent = t.wrong;
+    fb.className = 'mq-feedback mq-fb-wrong';
+  }
+
+  document.getElementById('mq-next').classList.remove('mq-hidden');
+}
+
+document.getElementById('mq-next').addEventListener('click', function() {
+  currentQ++;
+  if (currentQ >= shuffled.length) {
+    showFinal();
+  } else {
+    renderQuestion();
+  }
+});
+
+function showFinal() {
+  document.getElementById('mq-question-card').classList.add('mq-hidden');
+  var fin = document.getElementById('mq-final');
+  fin.classList.remove('mq-hidden');
+  document.getElementById('mq-final-score').textContent = score + ' ' + t.of + ' ' + shuffled.length;
+  document.getElementById('mq-progress').style.width = '100%';
+
+  var pct = score / shuffled.length;
+  var msg = t.tryHarder;
+  if (pct >= 0.8) msg = t.great;
+  else if (pct >= 0.5) msg = t.good;
+  document.getElementById('mq-final-msg').textContent = msg;
+}
+
+init();
+</script>
+
+<style>
+  .mq-section {
+    padding: 50px 0;
+    background: linear-gradient(180deg, rgba(20,184,166,.03), rgba(16,185,129,.03));
+    border-top: 1px solid rgba(255,255,255,.06);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    font-family: 'Inter', -apple-system, sans-serif;
+  }
+  .mq-container { max-width: 640px; margin: 0 auto; padding: 0 20px; text-align: center; }
+  .mq-title {
+    font-size: 1.8rem; font-weight: 800; margin-bottom: 8px;
+    background: linear-gradient(135deg, #14b8a6, #10b981);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .mq-subtitle { color: rgba(255,255,255,.5); margin-bottom: 24px; font-size: .95rem; }
+  .mq-score-bar {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 24px;
+  }
+  .mq-score-label { color: rgba(255,255,255,.6); font-size: .9rem; white-space: nowrap; }
+  .mq-score-label strong { color: #14b8a6; font-size: 1.1rem; }
+  .mq-progress-wrap {
+    flex: 1; height: 6px; background: rgba(255,255,255,.08); border-radius: 3px; overflow: hidden;
+  }
+  .mq-progress-bar {
+    height: 100%; width: 0; background: linear-gradient(90deg, #14b8a6, #10b981);
+    border-radius: 3px; transition: width .4s ease;
+  }
+  .mq-question-card {
+    padding: 32px 24px; background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.08); border-radius: 16px;
+  }
+  .mq-question-text {
+    font-size: 1.1rem; color: rgba(255,255,255,.9); line-height: 1.6;
+    margin-bottom: 24px; min-height: 60px;
+  }
+  .mq-options {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px;
+  }
+  .mq-opt {
+    padding: 14px 8px; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04);
+    color: rgba(255,255,255,.85); font-size: .9rem; font-weight: 600;
+    cursor: pointer; transition: all .2s; text-align: center;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  }
+  .mq-opt-icon { font-size: 1.3rem; }
+  .mq-opt:hover:not(:disabled) {
+    border-color: rgba(20,184,166,.5); background: rgba(20,184,166,.1);
+    transform: translateY(-2px);
+  }
+  .mq-opt:disabled { cursor: default; opacity: .7; }
+  .mq-opt-correct {
+    border-color: rgba(34,197,94,.6) !important;
+    background: rgba(34,197,94,.15) !important;
+    color: #4ade80 !important;
+    opacity: 1 !important;
+  }
+  .mq-opt-wrong {
+    border-color: rgba(239,68,68,.6) !important;
+    background: rgba(239,68,68,.15) !important;
+    color: #f87171 !important;
+    opacity: 1 !important;
+  }
+  .mq-hidden { display: none !important; }
+  .mq-feedback {
+    padding: 12px 20px; border-radius: 10px; font-weight: 700;
+    font-size: .95rem; margin-bottom: 8px;
+  }
+  .mq-fb-correct { background: rgba(34,197,94,.12); color: #4ade80; border: 1px solid rgba(34,197,94,.3); }
+  .mq-fb-wrong { background: rgba(239,68,68,.12); color: #f87171; border: 1px solid rgba(239,68,68,.3); }
+  .mq-funfact {
+    padding: 12px 16px; border-radius: 10px; font-size: .85rem;
+    color: rgba(255,255,255,.6); background: rgba(20,184,166,.08);
+    border: 1px solid rgba(20,184,166,.15); margin-bottom: 12px;
+    line-height: 1.5; text-align: left;
+  }
+  .mq-btn-next {
+    padding: 12px 28px; border-radius: 10px; border: 1px solid rgba(255,255,255,.15);
+    background: transparent; color: rgba(255,255,255,.7); cursor: pointer;
+    font-weight: 600; font-size: .95rem; transition: all .2s;
+  }
+  .mq-btn-next:hover { border-color: rgba(20,184,166,.5); color: #fff; }
+  .mq-final { margin-top: 24px; }
+  .mq-final-score {
+    font-size: 3rem; font-weight: 800;
+    background: linear-gradient(135deg, #14b8a6, #10b981);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 12px;
+  }
+  .mq-final-msg { color: rgba(255,255,255,.6); font-size: 1.1rem; margin-bottom: 24px; }
+  .mq-btn-play {
+    padding: 14px 32px; border-radius: 12px; border: none;
+    background: linear-gradient(135deg, #14b8a6, #10b981); color: #fff;
+    font-weight: 700; font-size: 1rem; cursor: pointer; transition: all .2s;
+  }
+  .mq-btn-play:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(20,184,166,.3); }
+  @media (max-width: 580px) {
+    .mq-options { grid-template-columns: 1fr; }
+    .mq-question-text { font-size: 1rem; }
+  }
+</style>

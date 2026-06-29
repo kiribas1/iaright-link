@@ -1,0 +1,220 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import MedLegalQuiz from "../../components/MedLegalQuiz.astro";
+import WeeklyNews from "../../components/WeeklyNews.astro";
+---
+
+<BaseLayout
+  title="IA Right Med&Law - IA em Medicina e Direito"
+  description="Descubra como a inteligencia artificial revoluciona o diagnostico medico, descoberta de farmacos, robotica cirurgica, pesquisa juridica, predicao judicial e conformidade em saude e direito."
+  lang="pt"
+>
+  <Fragment slot="logo">IA Right Med&Law</Fragment>
+  <Fragment slot="footer-name">IA Right Med&Law</Fragment>
+
+  <!-- HERO -->
+  <section class="ir-hero">
+    <div class="ir-hero-bg"></div>
+    <div class="ir-hero-grid"></div>
+    <div class="ir-hero-content">
+      <div class="ir-pill">
+        <span class="ir-pulse"></span>
+        <span>IA em Medicina e Direito</span>
+      </div>
+      <h1 class="ir-title">IA para Saude &<br/><span class="ir-gradient-text">Juridico</span></h1>
+      <p class="ir-lead">Descubra como a IA revoluciona o diagnostico medico, a descoberta de farmacos, a robotica cirurgica, a pesquisa juridica, a predicao judicial e a conformidade em saude e direito.</p>
+      <div class="ir-hero-stats">
+        <div class="ir-stat">
+          <span class="ir-stat-value">500+</span>
+          <span class="ir-stat-label">Ferramentas Medicas IA</span>
+        </div>
+        <div class="ir-stat-divider"></div>
+        <div class="ir-stat">
+          <span class="ir-stat-value">85%</span>
+          <span class="ir-stat-label">Pesquisa mais Rapida</span>
+        </div>
+        <div class="ir-stat-divider"></div>
+        <div class="ir-stat">
+          <span class="ir-stat-value">40+</span>
+          <span class="ir-stat-label">Paises</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ir-ad-slot">Espaco Publicitario</div>
+
+  <MedLegalQuiz lang="pt" />
+
+  <div class="ir-ad-slot">Espaco Publicitario</div>
+
+  <!-- CONTENT CARDS -->
+  <section class="ir-section">
+    <div class="ir-container">
+      <h2 class="ir-section-title">Explore <span class="ir-gradient-text">IA em Med e Direito</span></h2>
+      <p class="ir-section-sub">Cobertura aprofundada da inteligencia artificial transformando a saude e a profissao juridica.</p>
+
+      <div class="ir-grid">
+        <article class="ir-card">
+          <div class="ir-card-icon">&#127973;</div>
+          <h3>Diagnostico Medico com IA</h3>
+          <p>Sistemas de IA detectam doencas em imagens medicas com precisao que supera especialistas. Da radiologia a patologia, o aprendizado de maquina transforma o diagnostico precoce e preciso.</p>
+          <div class="ir-card-tag">Diagnostico</div>
+        </article>
+        <article class="ir-card">
+          <div class="ir-card-icon">&#128138;</div>
+          <h3>Descoberta e Desenvolvimento de Farmacos</h3>
+          <p>A IA acelera a descoberta de farmacos de anos para meses, prevendo interacoes moleculares, identificando candidatos e otimizando o design de ensaios clinicos com precisao sem precedentes.</p>
+          <div class="ir-card-tag">Farma</div>
+        </article>
+        <article class="ir-card">
+          <div class="ir-card-icon">&#129302;</div>
+          <h3>Robotica Cirurgica e Telemedicina</h3>
+          <p>Sistemas de cirurgia robotica aumentam a precisao enquanto plataformas de telemedicina com IA estendem o atendimento especializado a areas remotas, democratizando o acesso a saude.</p>
+          <div class="ir-card-tag">Robotica</div>
+        </article>
+        <article class="ir-card">
+          <div class="ir-card-icon">&#9878;&#65039;</div>
+          <h3>Pesquisa e Analise Juridica com IA</h3>
+          <p>Ferramentas de IA revisam milhares de contratos e documentos juridicos em minutos, encontrando precedentes e clausulas relevantes com precisao que rivaliza com advogados experientes.</p>
+          <div class="ir-card-tag">Legal Tech</div>
+        </article>
+        <article class="ir-card">
+          <div class="ir-card-icon">&#128269;</div>
+          <h3>IA Judicial e Predicao</h3>
+          <p>A analitica preditiva ajuda a prever resultados de casos, avaliar riscos de reincidencia e otimizar estrategias de litigio, levantando questoes criticas sobre vies e justica.</p>
+          <div class="ir-card-tag">Justica</div>
+        </article>
+        <article class="ir-card">
+          <div class="ir-card-icon">&#128203;</div>
+          <h3>Conformidade em Saude e Juridico</h3>
+          <p>Ferramentas de conformidade com IA ajudam hospitais a cumprir regulamentos e escritorios de advocacia a garantir a adesao a padroes legais em evolucao, reduzindo riscos e carga administrativa.</p>
+          <div class="ir-card-tag">Conformidade</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="ir-ad-slot">Espaco Publicitario</div>
+
+  <WeeklyNews lang="pt" />
+
+  <div class="ir-ad-slot">Espaco Publicitario</div>
+</BaseLayout>
+
+<style>
+  :root {
+    --ir-bg: #08090d;
+    --ir-surface: rgba(255,255,255,.03);
+    --ir-border: rgba(255,255,255,.06);
+    --ir-text: rgba(255,255,255,.85);
+    --ir-muted: rgba(255,255,255,.5);
+    --ir-cyan: #14b8a6;
+    --ir-green: #10b981;
+  }
+
+  .ir-hero {
+    position: relative; min-height: 100vh; display: flex; align-items: center;
+    overflow: hidden; font-family: 'Inter', sans-serif; color: #fff;
+  }
+  .ir-hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(800px 500px at 30% 20%, rgba(20,184,166,.14), transparent 60%),
+      radial-gradient(600px 400px at 70% 60%, rgba(16,185,129,.12), transparent 60%),
+      radial-gradient(500px 300px at 50% 90%, rgba(5,150,105,.08), transparent 50%),
+      var(--ir-bg);
+    animation: heroShift 12s ease-in-out infinite alternate;
+  }
+  @keyframes heroShift {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(15deg); }
+  }
+  .ir-hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 30%, transparent 100%);
+  }
+  .ir-hero-content {
+    position: relative; max-width: 1140px; margin: 0 auto; padding: 60px 20px;
+  }
+  .ir-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(20,184,166,.08); border: 1px solid rgba(20,184,166,.2);
+    border-radius: 999px; padding: 8px 16px; font-size: .8rem;
+    color: var(--ir-cyan); margin-bottom: 24px; font-weight: 600;
+    letter-spacing: .04em; text-transform: uppercase;
+  }
+  .ir-pulse {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--ir-cyan);
+    box-shadow: 0 0 0 3px rgba(20,184,166,.2); animation: irPulse 2s ease-in-out infinite;
+  }
+  @keyframes irPulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(20,184,166,.2); }
+    50% { box-shadow: 0 0 0 8px rgba(20,184,166,.05); }
+  }
+  .ir-title {
+    font-size: 3.5rem; font-weight: 800; line-height: 1.1; margin-bottom: 20px;
+    font-family: 'Inter', sans-serif; letter-spacing: -.02em;
+  }
+  @media(max-width:640px) { .ir-title { font-size: 2.2rem; } }
+  .ir-gradient-text {
+    background: linear-gradient(135deg, var(--ir-cyan), var(--ir-green));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .ir-lead {
+    font-size: 1.15rem; color: var(--ir-muted); max-width: 50ch; line-height: 1.7; margin-bottom: 32px;
+  }
+  .ir-hero-stats { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+  .ir-stat { text-align: center; }
+  .ir-stat-value { display: block; font-size: 1.8rem; font-weight: 800; color: #fff; }
+  .ir-stat-label { font-size: .75rem; color: var(--ir-muted); text-transform: uppercase; letter-spacing: .06em; }
+  .ir-stat-divider { width: 1px; height: 40px; background: var(--ir-border); }
+
+  .ir-section {
+    background: var(--ir-bg); padding: 80px 0; font-family: 'Inter', sans-serif; color: #fff;
+  }
+  .ir-container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+  .ir-section-title { font-size: 2rem; font-weight: 700; margin-bottom: 8px; }
+  .ir-section-sub { color: var(--ir-muted); margin-bottom: 40px; font-size: 1.05rem; }
+
+  .ir-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media(max-width:900px) { .ir-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media(max-width:600px) { .ir-grid { grid-template-columns: 1fr; } }
+
+  .ir-card {
+    background: var(--ir-surface); border: 1px solid var(--ir-border); border-radius: 16px;
+    padding: 28px; transition: all .3s ease; position: relative; overflow: hidden;
+  }
+  .ir-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--ir-cyan), var(--ir-green)); opacity: 0; transition: opacity .3s;
+  }
+  .ir-card:hover {
+    border-color: rgba(20,184,166,.2); transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,.4);
+  }
+  .ir-card:hover::before { opacity: 1; }
+  .ir-card-icon {
+    font-size: 2rem; margin-bottom: 16px; width: 52px; height: 52px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(20,184,166,.06); border: 1px solid rgba(20,184,166,.1); border-radius: 14px;
+  }
+  .ir-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; color: #fff; }
+  .ir-card p { color: var(--ir-muted); font-size: .9rem; line-height: 1.6; margin-bottom: 16px; }
+  .ir-card-tag {
+    display: inline-block; font-size: .7rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .08em; color: var(--ir-cyan); background: rgba(20,184,166,.08);
+    border: 1px solid rgba(20,184,166,.15); padding: 4px 10px; border-radius: 6px;
+  }
+
+  .ir-ad-slot {
+    background: rgba(255,255,255,.02); border: 1px dashed rgba(255,255,255,.06);
+    padding: 20px; text-align: center; margin: 0; min-height: 90px;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,.15); font-size: .8rem; font-family: 'Inter', sans-serif;
+  }
+</style>
